@@ -1,0 +1,2 @@
+max_v_pu,min_v_pu,steps_above_1.05pu,steps_below_0.95pu,curtailed_kwh,tap_changes,peak_reverse_kw
+1.0567,0.8868,6,20,6.09,11,-115.93
