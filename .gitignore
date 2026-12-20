@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+results/*.csv
+results/voltage_heatmap_*.png
+!results/hosting_capacity_summary.csv
+!results/voltage_comparison_side_by_side.png
