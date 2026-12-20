@@ -1,0 +1,3 @@
+case,max_v_pu,min_v_pu,steps_above_1.05pu,reverse_flow_steps,peak_reverse_kw,steps_below_0.95pu,curtailed_kwh,tap_changes
+baseline,1.184,0.7606,31,32.0,-151.2,,,
+controlled,1.0567,0.8868,6,,-115.93,20.0,6.09,11.0

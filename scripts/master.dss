@@ -1,0 +1,30 @@
+Clear
+New Circuit.RadialFeeder basekv=11 pu=1.00 phases=3 bus1=Substation
+
+! Substation Transformer with OLTC
+New Transformer.SubXF phases=3 windings=2 xhl=6
+~ wdg=1 bus=Substation kv=11 kva=1500 conn=delta
+~ wdg=2 bus=Bus1 kv=0.415 kva=1500 conn=wye taps=1.0 minTap=0.90 maxTap=1.10 numtaps=32
+
+! Linecode for radial feeder
+New Linecode.UGCable nphases=3 R1=0.15 X1=0.10 units=km
+
+! Radial Backbone (Bus1 -> Bus6, 0.25 km per section)
+New Line.L1 bus1=Bus1 bus2=Bus2 linecode=UGCable length=0.25 units=km
+New Line.L2 bus1=Bus2 bus2=Bus3 linecode=UGCable length=0.25 units=km
+New Line.L3 bus1=Bus3 bus2=Bus4 linecode=UGCable length=0.25 units=km
+New Line.L4 bus1=Bus4 bus2=Bus5 linecode=UGCable length=0.25 units=km
+New Line.L5 bus1=Bus5 bus2=Bus6 linecode=UGCable length=0.25 units=km
+
+! Base Loads (spread along feeder)
+New Load.Ld2 bus1=Bus2 kv=0.415 kw=40 pf=0.92
+New Load.Ld3 bus1=Bus3 kv=0.415 kw=50 pf=0.92
+New Load.Ld4 bus1=Bus4 kv=0.415 kw=45 pf=0.92
+New Load.Ld5 bus1=Bus5 kv=0.415 kw=60 pf=0.90
+New Load.Ld6 bus1=Bus6 kv=0.415 kw=55 pf=0.90
+
+! Switched Capacitor Bank at Mid-Feeder
+New Capacitor.Cap3 bus1=Bus3 phases=3 kvar=100 kv=0.415
+
+Set voltagebases=[11 0.415]
+Calcvoltagebases
